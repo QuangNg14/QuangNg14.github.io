@@ -268,14 +268,17 @@
       <details class="work-item" id="spend-guard">
         <summary>
           <strong>Spend Guard</strong>
-          <span class="work-brief">Durable Temporal approvals, append-only ledger reversals, and an evaluated receipt agent.</span>
-          <span class="work-meta">Go · Temporal · MCP</span>
+          <span class="work-brief">Expense approvals that survive a dead worker, budgets that hold under concurrent spends, and a ledger that posts once.</span>
+          <span class="work-meta">Go · Temporal · PostgreSQL</span>
           <span class="work-toggle" aria-hidden="true"></span>
         </summary>
         <div class="work-body">
           <div class="work-copy">
-            <p>Spend-control service in Go with versioned policies in PostgreSQL, durable Temporal approval and escalation workflows, reversal-only operator corrections, and a scoped MCP agent API. On 48 synthetic test receipts, a local model plus a deterministic printed-total check, re-scored on the same recordings, reached the correct final state in all 48 (first model run: 47–48/48; rules baseline: 30/48). Local setup on synthetic receipts.</p>
-            <div class="work-links"><a class="line-link" href="https://github.com/QuangNg14/spend-guard" rel="noopener noreferrer">Repository on GitHub ↗</a></div>
+            <p>Checks card spends and receipts against a versioned policy. When 90 spends of $10 hit a $200 budget at once, exactly 20 are approved. On Kubernetes, 6,032 requests during a rolling restart all succeeded. A language model may read receipts, but code makes every decision: 48 of 48 synthetic receipts ended in the right state, against 30 for a rules parser. Synthetic data, no real users.</p>
+            <div class="work-links">
+              <a class="line-link" href="/spend-guard/">Watch the walkthrough →</a>
+              <a class="line-link" href="https://github.com/QuangNg14/spend-guard" rel="noopener noreferrer">Repository on GitHub ↗</a>
+            </div>
           </div>
         </div>
       </details>
@@ -283,14 +286,17 @@
       <details class="work-item" id="quorum-kv">
         <summary>
           <strong>Quorum KV</strong>
-          <span class="work-brief">Raft key-value store from the paper: 0 linearizability violations in 500 histories, 7.8x batched write throughput.</span>
-          <span class="work-meta">Go · Raft · Porcupine</span>
+          <span class="work-brief">Raft key-value store written from the paper: 0 consistency violations in 750 fault-injected histories.</span>
+          <span class="work-meta">Go · Raft · Kubernetes</span>
           <span class="work-toggle" aria-hidden="true"></span>
         </summary>
         <div class="work-body">
           <div class="work-copy">
-            <p>Replicated key-value store built on a standard-library Go Raft implementation with CRC32C write-ahead log recovery, snapshots, and client sessions. A deterministic simulator and Porcupine checker found no linearizability violations in 500 simulated histories with crashes and partitions; batching raised 3-node write throughput 7.8x. Measured on one laptop with process crashes only.</p>
-            <div class="work-links"><a class="line-link" href="https://github.com/QuangNg14/quorum-kv" rel="noopener noreferrer">Repository on GitHub ↗</a></div>
+            <p>A replicated store that keeps working when a minority of its servers fail. A simulator breaks the network, disks and membership on purpose, and all 31 bugs planted to test it were caught. Batching raised write throughput 7.8x on 3 nodes. Measured on single machines with process crashes only; never run in production.</p>
+            <div class="work-links">
+              <a class="line-link" href="/quorum-kv/">Watch the walkthrough →</a>
+              <a class="line-link" href="https://github.com/QuangNg14/quorum-kv" rel="noopener noreferrer">Repository on GitHub ↗</a>
+            </div>
           </div>
         </div>
       </details>
@@ -298,14 +304,17 @@
       <details class="work-item" id="payout">
         <summary>
           <strong>Payout Replay</strong>
-          <span class="work-brief">Idempotent refund recovery keeping a $2 synthetic settlement mismatch visible across two workers.</span>
+          <span class="work-brief">Posts each payout event once through retries and crashes, and shows which payouts do not match the bank.</span>
           <span class="work-meta">Go · PostgreSQL</span>
           <span class="work-toggle" aria-hidden="true"></span>
         </summary>
         <div class="work-body">
           <div class="work-copy">
-            <p>Two worker processes handle the same $20 refund event after a simulated crash in a synthetic ledger. Retries never subtract the refund twice, and the ledger continues to report $77 against a $75 bank report instead of silently hiding the $2 difference. Local experiment, not a production payments system.</p>
-            <div class="work-links"><a class="line-link" href="https://github.com/QuangNg14/payout-replay" rel="noopener noreferrer">Read the experiment ↗</a></div>
+            <p>In a drill with 100,000 events, 100 receiver kills and 25 database crashes, nothing was lost or posted twice. The same drill with safe commits switched off does report losses, so it notices a real one. Synthetic data; it has never handled real money.</p>
+            <div class="work-links">
+              <a class="line-link" href="/payout-replay/">See how it works →</a>
+              <a class="line-link" href="https://github.com/QuangNg14/payout-replay" rel="noopener noreferrer">Repository on GitHub ↗</a>
+            </div>
           </div>
         </div>
       </details>
@@ -313,16 +322,16 @@
       <details class="work-item" id="eval-workbench">
         <summary>
           <strong>Eval Workbench</strong>
-          <span class="work-brief">Offline blind ballot comparing frozen outputs case by case for regressions and abstentions.</span>
-          <span class="work-meta">TypeScript · Evals</span>
+          <span class="work-brief">Compares two prompt or model versions: a CI gate for regressions, blind review, and reviewer agreement.</span>
+          <span class="work-meta">Python · TypeScript · Evals</span>
           <span class="work-toggle" aria-hidden="true"></span>
         </summary>
         <div class="work-body">
           <div class="work-copy">
-            <p>Compares two model runs on frozen synthetic cases so reviewers inspect regressions and abstentions instead of trusting a single average. In the five-case demo, a scripted reviewer records two wins, one tie, one regression, and one abstention (scripted votes, not human preference scores).</p>
+            <p>Finds the cases that used to pass and now fail, lets people vote on unnamed answers, and measures how far reviewers agree. In the included example, the friendlier candidate breaks two cases and the gate fails. The cases are invented and the recorded votes are scripted, not human preference scores.</p>
             <div class="work-links">
+              <a class="line-link" href="/eval-workbench/">Watch the walkthrough →</a>
               <a class="line-link" href="https://github.com/QuangNg14/eval-workbench" rel="noopener noreferrer">Repository on GitHub ↗</a>
-              <a class="line-link" href="https://raw.githubusercontent.com/QuangNg14/eval-workbench/main/docs/browser-ballot.mp4" rel="noopener noreferrer">Download captioned walkthrough (2:18, MP4)</a>
             </div>
           </div>
         </div>
@@ -331,14 +340,35 @@
       <details class="work-item" id="posting-list-lab">
         <summary>
           <strong>Posting List Lab</strong>
-          <span class="work-brief">C++ search engine showing when a full scan beats an inverted index with identical rankings.</span>
+          <span class="work-brief">C++ search engine that shows when an index loses to a full scan, and what it takes to win.</span>
           <span class="work-meta">C++ · Search</span>
           <span class="work-toggle" aria-hidden="true"></span>
         </summary>
         <div class="work-body">
           <div class="work-copy">
-            <p>Correctness-checked C++ lexical search benchmark returning identical ranked hits and scores from both an inverted index and a linear scan. Rare terms favor the index; on a term present in all 12,000 synthetic documents, the full scan wins.</p>
-            <div class="work-links"><a class="line-link" href="https://github.com/QuangNg14/posting-list-lab/blob/main/docs/when-a-full-scan-beats-an-index.md" rel="noopener noreferrer">Read the case study ↗</a></div>
+            <p>Three ways to answer a query, with identical documents, scores and order. For a word in all 12,000 synthetic documents, the first index took 716 microseconds against 218 for a full scan. An index that skips blocks takes 5. On real text it was still slower on 18 of 300 queries.</p>
+            <div class="work-links">
+              <a class="line-link" href="/posting-list-lab/">See the measurements →</a>
+              <a class="line-link" href="https://github.com/QuangNg14/posting-list-lab" rel="noopener noreferrer">Repository on GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="work-item" id="eventline-forecast">
+        <summary>
+          <strong>Eventline Forecast</strong>
+          <span class="work-brief">Next-hour demand forecasts that use only what was known at the time, scored on nine months of bike rentals.</span>
+          <span class="work-meta">Python · Rust</span>
+          <span class="work-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="work-body">
+          <div class="work-copy">
+            <p>Refitted before each month of hourly Seoul rentals, the model missed by 202 rentals an hour on average, against 219 for repeating the last hour. It lost one of the nine months, and week by week it lost to at least one simple rule in 22 of 38 weeks.</p>
+            <div class="work-links">
+              <a class="line-link" href="/eventline-forecast/">See the results →</a>
+              <a class="line-link" href="https://github.com/QuangNg14/eventline-forecast" rel="noopener noreferrer">Repository on GitHub ↗</a>
+            </div>
           </div>
         </div>
       </details>
