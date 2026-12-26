@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Eval Workbench | Quang Nguyen</title><meta content="Eval Workbench compares saved outputs of two prompt or model versions: a CI gate for regressions, blind review and reviewer agreement." name="description"/><link href="https://quangng14.github.io/eval-workbench/" rel="canonical"/><link href="/mark.svg" rel="icon" type="image/svg+xml"/><script src="/theme.js"></script><link href="/style.css" rel="stylesheet"/><meta name="robots" content="noai, noimageai"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="frame mast">
+<a class="brand" href="/"><img alt="" height="30" src="/mark.svg" width="30"/>Quang Nguyen</a>
+<nav aria-label="Primary"><a href="/#experience">Experience</a><a href="/#work" aria-current="true">Work</a><a href="/#community">Channels</a><a href="/#background">Milestones</a><a href="/#writing">Writing</a><a href="/archive/">Archive</a></nav>
+<button aria-label="Change color theme" class="theme" hidden="" id="theme" type="button"><svg aria-hidden="true" focusable="false" height="22" width="22"><use href="/theme-icons.svg#system"></use></svg></button>
+</header>
+<main class="frame inner post" id="main" tabindex="-1"><article><header class="post-head"><a href="/#eval-workbench">← Selected work</a><h1>Eval Workbench</h1><p>Compares the saved answers of two versions of a prompt or model: what broke, which answer people prefer without knowing its source, and how far reviewers agree.</p><p class="stack">Python · React · TypeScript</p><div class="actions"><a class="button" href="https://github.com/QuangNg14/eval-workbench" rel="noopener noreferrer">Source on GitHub ↗</a></div></header><div class="post-body project-body">
+<figure class="film"><video controls muted playsinline preload="none" poster="/eval-workbench/poster.webp" width="1280" height="816" aria-label="Eval Workbench walkthrough: voting on unnamed responses in the browser"><source src="/eval-workbench/walkthrough.mp4" type="video/mp4"><a href="/eval-workbench/walkthrough.mp4">Download the video</a></video><figcaption>The blind ballot in the browser, with prepared votes. This is a demonstration, not a human review. 2 minutes 18 seconds, with captions.</figcaption></figure><h2 id="problem">The problem</h2>
+<p>A new prompt can sound better and still break answers that used to be right. An average score hides that. This tool compares the two versions case by case.</p>
+<h2 id="gate">1. Stop regressions in CI</h2>
+<p>In the example, the new version of a support bot is friendlier but refunds an order that the policy says should get store credit.</p>
+<pre><code>baseline:  all checks pass 8/10 (80%)
+candidate: all checks pass 7/10 (70%)
+
+Regressions, passed for baseline and fail for candidate: 2
+  late-refund
+    "declared decision": expected "store credit, no refund", recorded "full refund"
+  extract-order-number
+    "recorded test: leading-zeros": expected "00731", recorded "731"
+
+Gate: FAIL</code></pre>
+<p>The build fails on regressions, not on a p-value. The tool also reports an exact McNemar test and says when there are too few cases to conclude anything, as there are here.</p>
+<h2 id="blind">2. Review without knowing the source</h2>
+<figure><a href="/eval-workbench/review.webp"><img src="/eval-workbench/review.webp" width="1200" height="1095" loading="lazy" decoding="async" alt="Blind ballot in the browser with one customer question, two unnamed responses, a saved vote and its reason"></a><figcaption>One question, two unnamed answers. Their order varies by case, and the key stays out of the page and its API until the ballot is locked.</figcaption></figure><h2 id="agree">3. Measure agreement</h2>
+<p>After two people have reviewed the same cases, the tool prints how often they agree, Cohen's kappa, and every disagreement with both reasons.</p>
+<h2 id="limits">What it is not</h2>
+<ul>
+<li>The checks compare declared values exactly. They do not read the prose, so an answer can pass while its text says something else.</li>
+<li>The cases are invented, and the votes in the recording were prepared. No outside reviewer has used it yet.</li>
+<li>Blinding depends on procedure: anyone who can open the run folder can read the key.</li>
+</ul>
+<p>The <a href="https://github.com/QuangNg14/eval-workbench#readme" rel="noopener noreferrer">README</a> shows how to bring your own cases. The command line needs only Python.</p>
+</div><footer class="post-end"><a href="/#work">Back to selected work →</a></footer></article></main><footer><div class="frame foot"><strong>Quang Nguyen</strong><nav aria-label="Footer"><a href="/">Home</a><a href="/resume/">Experience</a><a href="/#contact">Contact</a><a href="#top">Back to top ↑</a></nav></div></footer>
+</body></html>

@@ -176,6 +176,24 @@ footer{border-top:1px solid var(--ink)}
 .post-body :not(pre)>code{font-size:.9em;background:var(--community);padding:.1em .25em}
 .post-body blockquote{margin-inline:0;border-left:1px solid var(--plum);padding-left:1.1rem}
 .post-end{padding-top:1rem}
+
+/* Project pages */
+.post-head .stack{margin-top:.55rem;font-size:.92rem}
+.project-body figure{margin-block:1.6rem}
+.project-body figure img,.film video{display:block;width:100%;height:auto;margin:0;border:1px solid var(--line);background:#121412}
+.project-body figcaption{margin-top:.5rem;color:var(--sub);font:.9rem/1.5 var(--sans)}
+.film{margin-top:0!important}
+.transcript{font:.95rem/1.6 var(--sans)}
+.transcript summary{cursor:pointer;font-weight:600}
+.transcript ol{list-style:none;padding:0;margin-top:.6rem;display:grid;gap:.35rem}
+.transcript li{display:grid;grid-template-columns:3rem 1fr}
+.stamp{color:var(--sub);font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;margin-block:1.4rem}
+.project-body table{width:100%;border-collapse:collapse;font:.95rem/1.5 var(--sans);overflow-wrap:normal}
+.project-body :is(th,td){padding:.6rem .9rem .6rem 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.project-body thead th{color:var(--sub);font-weight:600}
+.project-body tbody th{font-weight:600}
+.project-body .num{text-align:right;padding-right:0;padding-left:.9rem;font-variant-numeric:tabular-nums}
 .webinar{display:flex;align-items:center;gap:1rem;margin-block:1.15rem;flex-wrap:wrap}
 .webinar figcaption{font-size:.92rem;color:var(--sub);max-width:32ch}
 .webinar img{display:block;width:min(14rem,100%);height:auto;border:1px solid var(--line)}

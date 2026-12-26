@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Posting List Lab | Quang Nguyen</title><meta content="Posting List Lab is a C++ BM25 search engine that measures when an inverted index beats a full scan, with identical results from every path." name="description"/><link href="https://quangng14.github.io/posting-list-lab/" rel="canonical"/><link href="/mark.svg" rel="icon" type="image/svg+xml"/><script src="/theme.js"></script><link href="/style.css" rel="stylesheet"/><meta name="robots" content="noai, noimageai"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="frame mast">
+<a class="brand" href="/"><img alt="" height="30" src="/mark.svg" width="30"/>Quang Nguyen</a>
+<nav aria-label="Primary"><a href="/#experience">Experience</a><a href="/#work" aria-current="true">Work</a><a href="/#community">Channels</a><a href="/#background">Milestones</a><a href="/#writing">Writing</a><a href="/archive/">Archive</a></nav>
+<button aria-label="Change color theme" class="theme" hidden="" id="theme" type="button"><svg aria-hidden="true" focusable="false" height="22" width="22"><use href="/theme-icons.svg#system"></use></svg></button>
+</header>
+<main class="frame inner post" id="main" tabindex="-1"><article><header class="post-head"><a href="/#posting-list-lab">← Selected work</a><h1>Posting List Lab</h1><p>A small C++ search engine that answers every query in three ways, checks that the results are identical, and measures which way is faster.</p><p class="stack">C++17 · BM25 · Python</p><div class="actions"><a class="button" href="https://github.com/QuangNg14/posting-list-lab" rel="noopener noreferrer">Source on GitHub ↗</a></div></header><div class="post-body project-body">
+<p>An index is supposed to be faster than reading everything. My first one was not. For a word that appears in every document, it took more than three times as long as a full scan.</p>
+<h2 id="why">Why the index lost, and what fixed it</h2>
+<p>The index scored every match, just like the scan, and also kept the scores in a hash table. A second version cuts each list into blocks of 128 and stores the best score that any document in the block could reach. Once ten results are held, a block that cannot beat the tenth is skipped. Lists are read together in document order, so the hash table is gone too.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table: Median time, microseconds"><table><thead><tr><th scope="col">Median time, microseconds</th><th scope="col" class="num">Full scan</th><th scope="col" class="num">First index</th><th scope="col" class="num">Index that skips</th></tr></thead><tbody><tr><th scope="row">A word in 1 of 12,000 documents</th><td class="num">134</td><td class="num">3.1</td><td class="num">1.4</td></tr><tr><th scope="row">A word in all 12,000 documents</th><td class="num">218</td><td class="num">716</td><td class="num">5.0</td></tr><tr><th scope="row">300 real search queries over 5,183 abstracts</th><td class="num">2,212</td><td class="num">329</td><td class="num">119</td></tr></tbody></table></div><p>The middle row flatters the new index: all of its made-up documents score the same, so the first block settles the query. Real text is harder, and there the new index was slower than the better of the other two on 18 of 300 queries.</p>
+<h2 id="exact">Fast, and exactly the same</h2>
+<p>All three ways return the same documents, scores and order. A test compares them on 48,000 random queries, including ties and scores that differ only in the last bit.</p>
+<h2 id="relevance">Does it find the right documents?</h2>
+<p>On the public SciFact test set, keyword search alone reaches an nDCG@10 of 0.662. Combining it with a small embedding model raises that to 0.677. The average hides 38 of 300 queries where the combination is worse, for example when an exact name mattered most.</p>
+<h2 id="limits">What it is not</h2>
+<ul>
+<li>Times come from one shared virtual machine, one thread, with everything in memory. They say nothing about many users at once.</li>
+<li>It splits text on plain ASCII letters and digits only.</li>
+</ul>
+<p>The <a href="https://github.com/QuangNg14/posting-list-lab/blob/main/docs/when-a-full-scan-beats-an-index.md" rel="noopener noreferrer">case study</a> tells the longer story, and the <a href="https://github.com/QuangNg14/posting-list-lab#readme" rel="noopener noreferrer">README</a> has every measurement.</p>
+</div><footer class="post-end"><a href="/#work">Back to selected work →</a></footer></article></main><footer><div class="frame foot"><strong>Quang Nguyen</strong><nav aria-label="Footer"><a href="/">Home</a><a href="/resume/">Experience</a><a href="/#contact">Contact</a><a href="#top">Back to top ↑</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Payout Replay | Quang Nguyen</title><meta content="Payout Replay posts signed payout events to an append-only PostgreSQL ledger exactly once and shows which payouts do not match the bank." name="description"/><link href="https://quangng14.github.io/payout-replay/" rel="canonical"/><link href="/mark.svg" rel="icon" type="image/svg+xml"/><script src="/theme.js"></script><link href="/style.css" rel="stylesheet"/><meta name="robots" content="noai, noimageai"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="frame mast">
+<a class="brand" href="/"><img alt="" height="30" src="/mark.svg" width="30"/>Quang Nguyen</a>
+<nav aria-label="Primary"><a href="/#experience">Experience</a><a href="/#work" aria-current="true">Work</a><a href="/#community">Channels</a><a href="/#background">Milestones</a><a href="/#writing">Writing</a><a href="/archive/">Archive</a></nav>
+<button aria-label="Change color theme" class="theme" hidden="" id="theme" type="button"><svg aria-hidden="true" focusable="false" height="22" width="22"><use href="/theme-icons.svg#system"></use></svg></button>
+</header>
+<main class="frame inner post" id="main" tabindex="-1"><article><header class="post-head"><a href="/#payout">← Selected work</a><h1>Payout Replay</h1><p>Receives payout events, posts each one to the ledger exactly once however often it is sent, and says which payouts do not match the bank.</p><p class="stack">Go · PostgreSQL · Prometheus</p><div class="actions"><a class="button" href="https://codespaces.new/QuangNg14/payout-replay?quickstart=1" rel="noopener noreferrer">Run it in your browser ↗</a><a class="line-link" href="https://github.com/QuangNg14/payout-replay" rel="noopener noreferrer">Source on GitHub ↗</a></div><p class="edition">The first button starts a private copy in GitHub Codespaces. It takes a few minutes, needs a GitHub account and uses its free monthly allowance. Delete the codespace afterwards.</p></header><div class="post-body project-body">
+<p>A payment sender that hears no answer has to send again. If the first attempt did arrive, the money must not count twice. If the bank then reports a different amount, the difference must stay visible until a person explains it.</p>
+<h2 id="tour">What it does</h2>
+<p>This is the two-second tour from the browser version, shortened:</p>
+<pre><code>1. A $100 charge arrives:
+   200  posted
+2. The sender never saw the answer and sends it again:
+   200  duplicate
+3. The same ID arrives with another amount:
+   409  conflict: event ID reused with different content
+4. A $3 fee arrives:
+   200  posted
+5. The bank says it paid $95, not $97:
+   PAYOUT   POSTED  BANK    VARIANCE
+   po-tour  $97.00  $95.00  $2.00</code></pre>
+<h2 id="design">One idea does most of the work</h2>
+<p><strong>The receipt is the ledger row.</strong> Each event is inserted with its own ID as the primary key, and the answer is sent only after the commit. There is no separate list of "seen" events that could disagree with the ledger. When two copies race, the second waits for the first, compares the content, and answers "duplicate" or "conflict".</p>
+<h2 id="evidence">The crash drill</h2>
+<p>The drill sends 100,000 events from 16 concurrent senders. Meanwhile it kills the receiver 100 times and crashes PostgreSQL 25 times, then compares every ledger row with what was sent.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table: Outcome"><table><thead><tr><th scope="col">Outcome</th><th scope="col" class="num">Count</th></tr></thead><tbody><tr><th scope="row">Commits whose reply was lost, so the event was sent again</th><td class="num">223</td></tr><tr><th scope="row">Events lost</th><td class="num">0</td></tr><tr><th scope="row">Events posted twice</th><td class="num">0</td></tr><tr><th scope="row">Rows changed or unexpected</th><td class="num">0</td></tr></tbody></table></div><p>A drill that always passes proves little, so I ran it with safe commits switched off. It reported 232 to 248 lost events in each of three runs. I also put 52 mistakes into the code, one at a time, and all of them now make a test fail.</p>
+<h2 id="limits">What it is not</h2>
+<ul>
+<li>It has never handled real money or talked to a real payment network or bank.</li>
+<li>The drill crashes processes on a machine that stays up. Power loss, a full disk and a switch to a replica were not tested.</li>
+<li>It keeps one currency per database and one bank amount per payout.</li>
+</ul>
+<p>The <a href="https://github.com/QuangNg14/payout-replay#readme" rel="noopener noreferrer">README</a> has the event format, the runbook and the measurements.</p>
+</div><footer class="post-end"><a href="/#work">Back to selected work →</a></footer></article></main><footer><div class="frame foot"><strong>Quang Nguyen</strong><nav aria-label="Footer"><a href="/">Home</a><a href="/resume/">Experience</a><a href="/#contact">Contact</a><a href="#top">Back to top ↑</a></nav></div></footer>
+</body></html>
